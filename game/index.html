@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordfall — letters rain, words save you</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="drop">💧</span> WORDFALL</div>
+    <div class="tagline">Letters rain. Words save you.</div>
+    <div class="top-actions">
+      <button id="btn-sound" class="chip" type="button" title="Toggle sound">🔊 Sound on</button>
+      <button id="btn-help" class="chip" type="button" title="How to play">❓ How to play</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="well-wrap">
+      <div id="danger-line"><span>⚠ DANGER LINE — if letters cross it, the game ends</span></div>
+      <div id="well" aria-label="Letter well"></div>
+      <div id="well-foot">
+        <span id="rain-note">☔ Letters rain in every few seconds</span>
+        <span id="level-note">Level 1 · rain every 1.6s</span>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div class="stat-row">
+        <div class="stat"><label>SCORE</label><b id="score">0</b><small id="goal">goal 400</small></div>
+        <div class="stat"><label>TIME</label><b id="time">2:00</b><small>120 seconds</small></div>
+        <div class="stat"><label>COMBO</label><b id="combo">×1</b><small id="combo-note">spell in a row</small></div>
+      </div>
+
+      <div id="word-box">
+        <label>YOUR WORD</label>
+        <div id="current-word"><span class="placeholder">click letters in the well…</span></div>
+        <div id="feedback" aria-live="polite">Spell a word of 3+ letters, then press Enter.</div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-spell" class="big primary" type="button">✨ SPELL IT! <kbd>Enter</kbd></button>
+        <button id="btn-clear" class="big" type="button">Clear <kbd>Esc</kbd></button>
+      </div>
+
+      <div id="found-box">
+        <label>WORDS YOU FOUND <span id="found-count">0</span></label>
+        <ul id="found-list"></ul>
+      </div>
+
+      <div id="twist-box">
+        <b>THE TWIST 🌧️</b>
+        <p>Letters never stop falling. Every word you spell <b>pops its tiles</b> and drops the pile — but a wrong guess breaks your combo and the rain keeps coming. Long words clear more, and a 3-word streak doubles your points.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
